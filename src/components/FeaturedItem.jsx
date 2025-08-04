@@ -1,16 +1,18 @@
 import React from "react";
+import FeaturedItem from "./FeaturedItem"; // FeaturedItem 컴포넌트 임포트 경로 확인
 
-function FeaturedItem({ item }) {
+function FeaturedSection({ featuredList }) {
   return (
-    <div style={{ width: "150px", height: "150px", backgroundColor: "#ddd" }}>
-      <img
-        src={item.imageUrl}
-        alt={item.name}
-        style={{ width: "100%", height: "100%", objectFit: "cover" }}
-      />
-      <p>{item.name}</p>
-    </div>
+    <section>
+      <h2>추천 섹션</h2>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "20px" }}>
+        {featuredList.map((item) => (
+          // 🚨 여기에서 FeaturedItem에 'item' prop을 올바르게 전달하는지 확인
+          <FeaturedItem key={item.id} item={item} />
+        ))}
+      </div>
+    </section>
   );
 }
 
-export default FeaturedItem;
+export default FeaturedSection;
